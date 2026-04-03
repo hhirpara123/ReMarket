@@ -4,7 +4,7 @@ require_once __DIR__ . '/config/database.php';
 require_once __DIR__ . '/includes/auth.php';
 
 if (isLoggedIn()) {
-    header('Location: /ecom/index.php');
+    header('Location: /ReMarket/index.php');
     exit;
 }
 
@@ -29,9 +29,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $_SESSION['flash_success'] = 'Welcome back, ' . htmlspecialchars($user['name']) . '!';
             
             if ($_SESSION['role'] === 'admin' || $_SESSION['role'] === 'seller') {
-                header('Location: /ecom/admin/dashboard.php');
+                header('Location: /ReMarket/admin/dashboard.php');
             } else {
-                header('Location: /ecom/index.php');
+                header('Location: /ReMarket/index.php');
             }
             exit;
         } else {
@@ -78,7 +78,7 @@ require_once __DIR__ . '/includes/header.php';
                 </form>
                 
                 <div class="text-center mt-4">
-                    <p class="text-muted">Don't have an account? <a href="/ecom/register.php" class="text-decoration-none fw-bold">Sign up</a></p>
+                    <p class="text-muted">Don't have an account? <a href="/ReMarket/register.php" class="text-decoration-none fw-bold">Sign up</a></p>
                 </div>
             </div>
         </div>

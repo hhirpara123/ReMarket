@@ -41,7 +41,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         } else {
             $_SESSION['flash_error'] = "Not enough stock available.";
         }
-        header('Location: /ecom/cart.php');
+        header('Location: /ReMarket/cart.php');
         exit;
     }
     
@@ -49,7 +49,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $cart_id = (int)$_POST['cart_id'];
         $pdo->prepare("DELETE FROM cart WHERE id = ? AND user_id = ?")->execute([$cart_id, $user_id]);
         $_SESSION['flash_success'] = "Item removed.";
-        header('Location: /ecom/cart.php');
+        header('Location: /ReMarket/cart.php');
         exit;
     }
     
@@ -61,7 +61,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($quantity > 0) {
             $pdo->prepare("UPDATE cart c JOIN products p ON c.product_id = p.id SET c.quantity = ? WHERE c.id = ? AND c.user_id = ? AND p.stock >= ?")->execute([$quantity, $cart_id, $user_id, $quantity]);
         }
-        header('Location: /ecom/cart.php');
+        header('Location: /ReMarket/cart.php');
         exit;
     }
 }
@@ -92,7 +92,7 @@ require_once __DIR__ . '/includes/header.php';
                                 <div class="row align-items-center">
                                     <div class="col-md-2 col-3">
                                         <?php if ($item['image_url']): ?>
-                                            <img src="/ecom/uploads/<?php echo htmlspecialchars($item['image_url']); ?>" class="img-fluid rounded-3 object-fit-cover" alt="<?php echo htmlspecialchars($item['name']); ?>" style="height:80px; width:100%;">
+                                            <img src="/ReMarket/uploads/<?php echo htmlspecialchars($item['image_url']); ?>" class="img-fluid rounded-3 object-fit-cover" alt="<?php echo htmlspecialchars($item['name']); ?>" style="height:80px; width:100%;">
                                         <?php else: ?>
                                             <div class="bg-light d-flex align-items-center justify-content-center text-muted rounded-3" style="height:80px; width:100%;">
                                                 <i class="bi bi-image fs-4"></i>
@@ -100,13 +100,13 @@ require_once __DIR__ . '/includes/header.php';
                                         <?php endif; ?>
                                     </div>
                                     <div class="col-md-4 col-9 mb-3 mb-md-0">
-                                        <a href="/ecom/product.php?id=<?php echo $item['product_id']; ?>" class="text-dark text-decoration-none fw-bold d-block mb-1 text-truncate">
+                                        <a href="/ReMarket/product.php?id=<?php echo $item['product_id']; ?>" class="text-dark text-decoration-none fw-bold d-block mb-1 text-truncate">
                                             <?php echo htmlspecialchars($item['name']); ?>
                                         </a>
                                         <span class="text-muted small"><?php echo formatPrice($item['price']); ?> each</span>
                                     </div>
                                     <div class="col-md-3 col-6 text-md-center">
-                                        <form action="/ecom/cart.php" method="POST" class="d-flex align-items-center gap-2">
+                                        <form action="/ReMarket/cart.php" method="POST" class="d-flex align-items-center gap-2">
                                             <input type="hidden" name="action" value="update">
                                             <input type="hidden" name="cart_id" value="<?php echo $item['cart_id']; ?>">
                                             <input type="number" name="quantity" value="<?php echo $item['quantity']; ?>" min="1" max="<?php echo $item['stock']; ?>" class="form-control form-control-sm text-center" style="width: 70px;">
@@ -117,7 +117,7 @@ require_once __DIR__ . '/includes/header.php';
                                         <?php echo formatPrice($item_total); ?>
                                     </div>
                                     <div class="col-md-1 col-2 text-end">
-                                        <form action="/ecom/cart.php" method="POST">
+                                        <form action="/ReMarket/cart.php" method="POST">
                                             <input type="hidden" name="action" value="remove">
                                             <input type="hidden" name="cart_id" value="<?php echo $item['cart_id']; ?>">
                                             <button type="submit" class="btn btn-sm btn-light text-danger rounded-circle"><i class="bi bi-trash"></i></button>
@@ -134,7 +134,7 @@ require_once __DIR__ . '/includes/header.php';
                 <i class="bi bi-cart-x text-muted mb-3 d-block" style="font-size: 4rem;"></i>
                 <h4 class="fw-bold">Your cart is empty</h4>
                 <p class="text-muted">Looks like you haven't added anything to your cart yet.</p>
-                <a href="/ecom/products.php" class="btn btn-primary rounded-pill mt-3 px-4">Start Shopping</a>
+                <a href="/ReMarket/products.php" class="btn btn-primary rounded-pill mt-3 px-4">Start Shopping</a>
             </div>
         <?php endif; ?>
     </div>
@@ -158,7 +158,7 @@ require_once __DIR__ . '/includes/header.php';
                     <span class="fw-bold text-primary"><?php echo formatPrice($total); ?></span>
                 </div>
                 
-                <a href="/ecom/checkout.php" class="btn btn-primary btn-lg w-100 rounded-pill fw-bold shadow-sm">Proceed to Checkout</a>
+                <a href="/ReMarket/checkout.php" class="btn btn-primary btn-lg w-100 rounded-pill fw-bold shadow-sm">Proceed to Checkout</a>
                 
                 <div class="text-center mt-3">
                     <small class="text-muted"><i class="bi bi-shield-check me-1"></i> Secure Checkout</small>

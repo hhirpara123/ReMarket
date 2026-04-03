@@ -31,18 +31,17 @@ $current_page = basename($_SERVER['PHP_SELF']);
     <!-- Sidebar -->
     <div class="sidebar py-4 px-3" style="width: 250px;">
         <h4 class="text-white text-center fw-bold mb-4">
-            <i class="bi bi-shield-lock-fill text-primary"></i> Admin Panel
+            <i class="bi bi-shield-lock-fill text-primary"></i> Seller Admin
         </h4>
         <div class="mt-4">
-            <a href="/ecom/admin/dashboard.php" class="<?php echo $current_page == 'dashboard.php' ? 'active' : ''; ?>"><i class="bi bi-speedometer2 me-2"></i> Dashboard</a>
-            <a href="/ecom/admin/products.php" class="<?php echo $current_page == 'products.php' ? 'active' : ''; ?>"><i class="bi bi-box-seam me-2"></i> Products</a>
-            <a href="/ecom/admin/orders.php" class="<?php echo $current_page == 'orders.php' ? 'active' : ''; ?>"><i class="bi bi-cart-check me-2"></i> Orders</a>
+            <a href="/ReMarket/admin/dashboard.php" class="<?php echo $current_page == 'dashboard.php' ? 'active' : ''; ?>"><i class="bi bi-speedometer2 me-2"></i> Dashboard</a>
+            <a href="/ReMarket/admin/products.php" class="<?php echo $current_page == 'products.php' ? 'active' : ''; ?>"><i class="bi bi-box-seam me-2"></i> Products</a>
+            <a href="/ReMarket/admin/orders.php" class="<?php echo $current_page == 'orders.php' ? 'active' : ''; ?>"><i class="bi bi-cart-check me-2"></i> Orders</a>
             <?php if (isAdmin()): ?>
-            <a href="/ecom/admin/users.php" class="<?php echo $current_page == 'users.php' ? 'active' : ''; ?>"><i class="bi bi-people me-2"></i> Users</a>
+            <a href="/ReMarket/admin/users.php" class="<?php echo $current_page == 'users.php' ? 'active' : ''; ?>"><i class="bi bi-people me-2"></i> Users</a>
             <?php endif; ?>
             <hr class="border-secondary">
-            <a href="/ecom/index.php"><i class="bi bi-house-door me-2"></i> Back to Store</a>
-            <a href="/ecom/logout.php" class="text-danger"><i class="bi bi-box-arrow-right me-2"></i> Logout</a>
+            <a href="/ReMarket/logout.php" class="text-danger"><i class="bi bi-box-arrow-right me-2"></i> Logout</a>
         </div>
     </div>
     

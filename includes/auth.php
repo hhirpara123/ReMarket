@@ -18,7 +18,7 @@ function isSeller() {
 
 function requireLogin() {
     if (!isLoggedIn()) {
-        header('Location: /ecom/login.php');
+        header('Location: /ReMarket/login.php');
         exit;
     }
 }
@@ -26,7 +26,7 @@ function requireLogin() {
 function requireAdmin() {
     requireLogin();
     if (!isAdmin()) {
-        header('Location: /ecom/index.php');
+        header('Location: /ReMarket/index.php');
         exit;
     }
 }
@@ -34,7 +34,7 @@ function requireAdmin() {
 function requireSeller() {
     requireLogin();
     if (!isSeller()) {
-        header('Location: /ecom/index.php');
+        header('Location: /ReMarket/index.php');
         exit;
     }
 }

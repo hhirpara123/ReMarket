@@ -15,7 +15,7 @@ $stmt->execute([$order_id, $user_id]);
 $order = $stmt->fetch();
 
 if (!$order) {
-    header('Location: /ecom/index.php');
+    header('Location: /ReMarket/index.php');
     exit;
 }
 
@@ -112,8 +112,8 @@ require_once __DIR__ . '/includes/header.php';
         </div>
         
         <div class="text-center mt-5">
-            <a href="/ecom/index.php" class="btn btn-primary btn-lg rounded-pill px-5 shadow-sm">Continue Shopping</a>
-            <a href="/ecom/user_orders.php" class="btn btn-outline-secondary btn-lg rounded-pill px-5 ms-3">View All Orders</a>
+            <a href="/ReMarket/index.php" class="btn btn-primary btn-lg rounded-pill px-5 shadow-sm">Continue Shopping</a>
+            <a href="/ReMarket/user_orders.php" class="btn btn-outline-secondary btn-lg rounded-pill px-5 ms-3">View All Orders</a>
         </div>
         
     </div>

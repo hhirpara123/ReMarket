@@ -4,7 +4,7 @@ require_once __DIR__ . '/config/database.php';
 require_once __DIR__ . '/includes/auth.php';
 
 if (isLoggedIn()) {
-    header('Location: /ecom/index.php');
+    header('Location: /ReMarket/index.php');
     exit;
 }
 
@@ -35,7 +35,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $stmt = $pdo->prepare("INSERT INTO users (name, email, password, role) VALUES (?, ?, ?, ?)");
             if ($stmt->execute([$name, $email, $hash, $role])) {
                 $_SESSION['flash_success'] = 'Registration successful. Please login.';
-                header('Location: /ecom/login.php');
+                header('Location: /ReMarket/login.php');
                 exit;
             } else {
                 $error = 'An error occurred during registration. Please try again.';
@@ -86,7 +86,7 @@ require_once __DIR__ . '/includes/header.php';
                 </form>
                 
                 <div class="text-center mt-4">
-                    <p class="text-muted">Already have an account? <a href="/ecom/login.php" class="text-decoration-none fw-bold">Login here</a></p>
+                    <p class="text-muted">Already have an account? <a href="/ReMarket/login.php" class="text-decoration-none fw-bold">Login here</a></p>
                 </div>
             </div>
         </div>

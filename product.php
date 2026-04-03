@@ -6,7 +6,7 @@ require_once __DIR__ . '/includes/functions.php';
 $id = isset($_GET['id']) ? (int)$_GET['id'] : 0;
 
 if (!$id) {
-    header('Location: /ecom/index.php');
+    header('Location: /ReMarket/index.php');
     exit;
 }
 
@@ -34,7 +34,7 @@ if (empty($images) && $product['image_url']) {
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['action'] === 'add_review') {
     require_once __DIR__ . '/includes/auth.php';
     if (!isLoggedIn()) {
-        header('Location: /ecom/login.php');
+        header('Location: /ReMarket/login.php');
         exit;
     }
     
@@ -46,7 +46,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['
         $stmtRevIn->execute([$id, getCurrentUserId(), $rating, $comment]);
         $_SESSION['flash_success'] = "Thank you for your review!";
     }
-    header("Location: /ecom/product.php?id=$id");
+    header("Location: /ReMarket/product.php?id=$id");
     exit;
 }
 
@@ -70,8 +70,8 @@ require_once __DIR__ . '/includes/header.php';
 
 <nav aria-label="breadcrumb" class="mb-4">
     <ol class="breadcrumb">
-        <li class="breadcrumb-item"><a href="/ecom/index.php" class="text-decoration-none">Home</a></li>
-        <li class="breadcrumb-item"><a href="/ecom/products.php?category=<?php echo urlencode($product['category']); ?>" class="text-decoration-none"><?php echo htmlspecialchars($product['category']); ?></a></li>
+        <li class="breadcrumb-item"><a href="/ReMarket/index.php" class="text-decoration-none">Home</a></li>
+        <li class="breadcrumb-item"><a href="/ReMarket/products.php?category=<?php echo urlencode($product['category']); ?>" class="text-decoration-none"><?php echo htmlspecialchars($product['category']); ?></a></li>
         <li class="breadcrumb-item active" aria-current="page"><?php echo htmlspecialchars($product['name']); ?></li>
     </ol>
 </nav>
@@ -90,7 +90,7 @@ require_once __DIR__ . '/includes/header.php';
                   <div class="carousel-inner">
                     <?php foreach ($images as $index => $imgUrl): ?>
                         <div class="carousel-item <?php echo $index === 0 ? 'active' : ''; ?>">
-                            <img src="/ecom/uploads/<?php echo htmlspecialchars($imgUrl); ?>" class="d-block w-100 object-fit-cover" alt="<?php echo htmlspecialchars($product['name']); ?>" style="height: 500px;">
+                            <img src="/ReMarket/uploads/<?php echo htmlspecialchars($imgUrl); ?>" class="d-block w-100 object-fit-cover" alt="<?php echo htmlspecialchars($product['name']); ?>" style="height: 500px;">
                         </div>
                     <?php endforeach; ?>
                   </div>
@@ -154,7 +154,7 @@ require_once __DIR__ . '/includes/header.php';
         
         <!-- Cart Add Form -->
         <?php if ($product['stock'] > 0): ?>
-            <form action="/ecom/cart.php" method="POST" class="mb-4">
+            <form action="/ReMarket/cart.php" method="POST" class="mb-4">
                 <input type="hidden" name="action" value="add">
                 <input type="hidden" name="product_id" value="<?php echo $product['id']; ?>">
                 
@@ -230,7 +230,7 @@ require_once __DIR__ . '/includes/header.php';
             </div>
         <?php else: ?>
             <div class="alert border-0 bg-light text-center py-4 rounded-4 mb-5">
-                <p class="m-0 text-muted">Please <a href="/ecom/login.php" class="fw-bold text-dark text-decoration-none">log in</a> to write a review.</p>
+                <p class="m-0 text-muted">Please <a href="/ReMarket/login.php" class="fw-bold text-dark text-decoration-none">log in</a> to write a review.</p>
             </div>
         <?php endif; ?>
         

@@ -16,11 +16,11 @@ require_once __DIR__ . '/includes/header.php';
         <h1 class="display-3 fw-bold mb-3">Find What You Love</h1>
         <p class="lead mb-4 fw-light">Discover unique second-hand items at unbeatable prices. From electronics to vintage clothing.</p>
         <div class="d-flex justify-content-center gap-3">
-            <a class="btn btn-light btn-lg px-5 rounded-pill shadow-sm fw-bold text-primary" href="/ecom/products.php">Shop Now</a>
+            <a class="btn btn-light btn-lg px-5 rounded-pill shadow-sm fw-bold text-primary" href="/ReMarket/products.php">Shop Now</a>
             <?php if (!isLoggedIn()): ?>
-                <a class="btn btn-outline-light btn-lg px-5 rounded-pill fw-bold" href="/ecom/register.php">Join Us</a>
+                <a class="btn btn-outline-light btn-lg px-5 rounded-pill fw-bold" href="/ReMarket/register.php">Join Us</a>
             <?php else: ?>
-                <a class="btn btn-outline-light btn-lg px-5 rounded-pill fw-bold" href="/ecom/sell.php">Sell an Item</a>
+                <a class="btn btn-outline-light btn-lg px-5 rounded-pill fw-bold" href="/ReMarket/sell.php">Sell an Item</a>
             <?php endif; ?>
         </div>
     </div>
@@ -28,7 +28,7 @@ require_once __DIR__ . '/includes/header.php';
 
 <div class="d-flex justify-content-between align-items-end mb-4">
     <h2 class="fw-bold m-0"><i class="bi bi-stars text-warning me-2"></i>New Arrivals</h2>
-    <a href="/ecom/products.php" class="text-decoration-none fw-semibold">View All <i class="bi bi-arrow-right"></i></a>
+    <a href="/ReMarket/products.php" class="text-decoration-none fw-semibold">View All <i class="bi bi-arrow-right"></i></a>
 </div>
 
 <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
@@ -44,7 +44,7 @@ require_once __DIR__ . '/includes/header.php';
                     </div>
                     <?php if ($product['image_url']): ?>
                         <div class="ratio ratio-4x3 bg-light">
-                            <img src="/ecom/uploads/<?php echo htmlspecialchars($product['image_url']); ?>" class="card-img-top object-fit-cover" alt="<?php echo htmlspecialchars($product['name']); ?>">
+                            <img src="/ReMarket/uploads/<?php echo htmlspecialchars($product['image_url']); ?>" class="card-img-top object-fit-cover" alt="<?php echo htmlspecialchars($product['name']); ?>">
                         </div>
                     <?php else: ?>
                         <div class="ratio ratio-4x3 bg-light d-flex align-items-center justify-content-center text-muted">
@@ -57,7 +57,7 @@ require_once __DIR__ . '/includes/header.php';
                             <i class="bi bi-tag-fill me-1"></i><?php echo htmlspecialchars($product['category']); ?>
                         </div>
                         <h5 class="card-title fw-bold text-truncate" title="<?php echo htmlspecialchars($product['name']); ?>">
-                            <a href="/ecom/product.php?id=<?php echo $product['id']; ?>" class="text-dark text-decoration-none stretched-link">
+                            <a href="/ReMarket/product.php?id=<?php echo $product['id']; ?>" class="text-dark text-decoration-none stretched-link">
                                 <?php echo htmlspecialchars($product['name']); ?>
                             </a>
                         </h5>
@@ -75,7 +75,7 @@ require_once __DIR__ . '/includes/header.php';
         <div class="col-12 text-center py-5 text-muted">
             <i class="bi bi-box-seam fs-1 d-block mb-3"></i>
             <p class="fs-5">No products listed yet.</p>
-            <a href="/ecom/sell.php" class="btn btn-primary mt-2">Be the first to sell!</a>
+            <a href="/ReMarket/sell.php" class="btn btn-primary mt-2">Be the first to sell!</a>
         </div>
     <?php endif; ?>
 </div>
@@ -93,7 +93,7 @@ require_once __DIR__ . '/includes/header.php';
     foreach($cats as $cat):
     ?>
     <div class="col">
-        <a href="/ecom/products.php?category=<?php echo urlencode($cat['name']); ?>" class="text-decoration-none">
+        <a href="/ReMarket/products.php?category=<?php echo urlencode($cat['name']); ?>" class="text-decoration-none">
             <div class="card border-0 shadow-sm rounded-4 py-4 product-card">
                 <div class="card-body">
                     <div class="d-inline-flex align-items-center justify-content-center text-white rounded-circle rounded-circle <?php echo $cat['color']; ?> mb-3 shadow" style="width: 60px; height: 60px;">

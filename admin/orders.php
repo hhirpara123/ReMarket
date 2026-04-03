@@ -17,7 +17,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['
             $stmt->execute([$id, getCurrentUserId()]);
             if (!$stmt->fetch()) {
                 $_SESSION['flash_error'] = "Unauthorized to update this order.";
-                header('Location: /ecom/admin/orders.php');
+                header('Location: /ReMarket/admin/orders.php');
                 exit;
             }
         }
@@ -26,7 +26,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['
         $stmt->execute([$status, $id]);
         $_SESSION['flash_success'] = "Order status updated successfully.";
     }
-    header('Location: /ecom/admin/orders.php');
+    header('Location: /ReMarket/admin/orders.php');
     exit;
 }
 

@@ -14,7 +14,7 @@ $cart_items = $stmt->fetchAll();
 
 if (empty($cart_items)) {
     $_SESSION['flash_error'] = "Your cart is empty.";
-    header('Location: /ecom/index.php');
+    header('Location: /ReMarket/index.php');
     exit;
 }
 
@@ -65,7 +65,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $pdo->commit();
             
             $_SESSION['flash_success'] = "Order placed successfully!";
-            header("Location: /ecom/order_success.php?id={$order_id}");
+            header("Location: /ReMarket/order_success.php?id={$order_id}");
             exit;
             
         } catch (Exception $e) {
@@ -88,7 +88,7 @@ require_once __DIR__ . '/includes/header.php';
     <div class="alert alert-danger rounded-4 py-3"><i class="bi bi-exclamation-circle-fill me-2"></i><?php echo htmlspecialchars($error); ?></div>
 <?php endif; ?>
 
-<form action="/ecom/checkout.php" method="POST">
+<form action="/ReMarket/checkout.php" method="POST">
     <div class="row g-5">
         <!-- Billing & Shipping Details -->
         <div class="col-lg-7">
@@ -159,7 +159,7 @@ require_once __DIR__ . '/includes/header.php';
                     <?php foreach ($cart_items as $item): ?>
                         <div class="d-flex align-items-center bg-white p-2 rounded-3 border">
                             <?php if ($item['image_url']): ?>
-                                <img src="/ecom/uploads/<?php echo htmlspecialchars($item['image_url']); ?>" class="rounded-2 object-fit-cover me-3" style="width: 50px; height: 50px;">
+                                <img src="/ReMarket/uploads/<?php echo htmlspecialchars($item['image_url']); ?>" class="rounded-2 object-fit-cover me-3" style="width: 50px; height: 50px;">
                             <?php else: ?>
                                 <div class="bg-light rounded-2 d-flex align-items-center justify-content-center text-muted me-3" style="width: 50px; height: 50px;">
                                     <i class="bi bi-image"></i>

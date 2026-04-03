@@ -35,7 +35,7 @@ require_once __DIR__ . '/auth.php';
 <body>
     <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
         <div class="container">
-            <a class="navbar-brand d-flex align-items-center gap-2" href="/ecom/index.php">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="/ReMarket/index.php">
                 <i class="bi bi-cart-check-fill fs-3"></i>
                 ReMarket
             </a>
@@ -45,23 +45,23 @@ require_once __DIR__ . '/auth.php';
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav me-auto mb-2 mb-lg-0">
                     <li class="nav-item">
-                        <a class="nav-link" href="/ecom/products.php">All Products</a>
+                        <a class="nav-link" href="/ReMarket/products.php">All Products</a>
                     </li>
                     <?php if (isLoggedIn()): ?>
                     <li class="nav-item">
-                        <a class="nav-link" href="/ecom/sell.php">Sell an Item</a>
+                        <a class="nav-link" href="/ReMarket/sell.php">Sell an Item</a>
                     </li>
                     <?php endif; ?>
                 </ul>
                 <ul class="navbar-nav">
                     <!-- Search Form -->
-                    <form class="d-flex me-3" action="/ecom/products.php" method="GET">
+                    <form class="d-flex me-3" action="/ReMarket/products.php" method="GET">
                         <input class="form-control me-2 rounded-pill" type="search" name="q" placeholder="Search..." aria-label="Search">
                         <button class="btn btn-outline-primary rounded-circle" type="submit"><i class="bi bi-search"></i></button>
                     </form>
 
                     <li class="nav-item me-2">
-                        <a class="nav-link position-relative" href="/ecom/cart.php">
+                        <a class="nav-link position-relative" href="/ReMarket/cart.php">
                             <i class="bi bi-cart3 fs-5"></i>
                             <?php
                             // Calculate cart items
@@ -89,19 +89,19 @@ require_once __DIR__ . '/auth.php';
                             </a>
                             <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
                                 <?php if (isAdmin()): ?>
-                                    <li><a class="dropdown-item" href="/ecom/admin/dashboard.php">Admin Dashboard</a></li>
+                                    <li><a class="dropdown-item" href="/ReMarket/admin/dashboard.php">Admin Dashboard</a></li>
                                 <?php endif; ?>
-                                <li><a class="dropdown-item" href="/ecom/user_orders.php">My Orders</a></li>
+                                <li><a class="dropdown-item" href="/ReMarket/user_orders.php">My Orders</a></li>
                                 <li><hr class="dropdown-divider"></li>
-                                <li><a class="dropdown-item text-danger" href="/ecom/logout.php">Logout</a></li>
+                                <li><a class="dropdown-item text-danger" href="/ReMarket/logout.php">Logout</a></li>
                             </ul>
                         </li>
                     <?php else: ?>
                         <li class="nav-item">
-                            <a class="nav-link" href="/ecom/login.php">Login</a>
+                            <a class="nav-link" href="/ReMarket/login.php">Login</a>
                         </li>
                         <li class="nav-item">
-                            <a class="btn btn-primary rounded-pill px-3" href="/ecom/register.php">Register</a>
+                            <a class="btn btn-primary rounded-pill px-3" href="/ReMarket/register.php">Register</a>
                         </li>
                     <?php endif; ?>
                 </ul>

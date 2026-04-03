@@ -81,7 +81,7 @@ require_once __DIR__ . '/includes/header.php';
             <div class="card-body">
                 <h5 class="fw-bold mb-3"><i class="bi bi-funnel me-2"></i>Filters</h5>
                 
-                <form action="/ecom/products.php" method="GET">
+                <form action="/ReMarket/products.php" method="GET">
                     <?php if ($search): ?>
                         <input type="hidden" name="q" value="<?php echo htmlspecialchars($search); ?>">
                     <?php endif; ?>
@@ -129,7 +129,7 @@ require_once __DIR__ . '/includes/header.php';
                     
                     <div class="d-grid gap-2">
                         <button type="submit" class="btn btn-primary rounded-pill">Apply Filters</button>
-                        <a href="/ecom/products.php" class="btn btn-light text-muted rounded-pill">Clear All</a>
+                        <a href="/ReMarket/products.php" class="btn btn-light text-muted rounded-pill">Clear All</a>
                     </div>
                 </form>
             </div>
@@ -157,7 +157,7 @@ require_once __DIR__ . '/includes/header.php';
                             </div>
                             <?php if ($product['image_url']): ?>
                                 <div class="ratio ratio-4x3 bg-light">
-                                    <img src="/ecom/uploads/<?php echo htmlspecialchars($product['image_url']); ?>" class="card-img-top object-fit-cover" alt="<?php echo htmlspecialchars($product['name']); ?>">
+                                    <img src="/ReMarket/uploads/<?php echo htmlspecialchars($product['image_url']); ?>" class="card-img-top object-fit-cover" alt="<?php echo htmlspecialchars($product['name']); ?>">
                                 </div>
                             <?php else: ?>
                                 <div class="ratio ratio-4x3 bg-light d-flex align-items-center justify-content-center text-muted">
@@ -170,7 +170,7 @@ require_once __DIR__ . '/includes/header.php';
                                     <i class="bi bi-tag-fill me-1"></i><?php echo htmlspecialchars($product['category']); ?>
                                 </div>
                                 <h5 class="card-title fw-bold text-truncate" title="<?php echo htmlspecialchars($product['name']); ?>">
-                                    <a href="/ecom/product.php?id=<?php echo $product['id']; ?>" class="text-dark text-decoration-none stretched-link">
+                                    <a href="/ReMarket/product.php?id=<?php echo $product['id']; ?>" class="text-dark text-decoration-none stretched-link">
                                         <?php echo htmlspecialchars($product['name']); ?>
                                     </a>
                                 </h5>

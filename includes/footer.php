@@ -12,17 +12,17 @@
 
                 <div class="col-md-2 col-lg-2 col-xl-2 mx-auto mt-3">
                     <h5 class="text-uppercase mb-4 font-weight-bold">Products</h5>
-                    <p><a href="/ecom/products.php?category=Electronics" class="text-white text-decoration-none">Electronics</a></p>
-                    <p><a href="/ecom/products.php?category=Clothing" class="text-white text-decoration-none">Clothing</a></p>
-                    <p><a href="/ecom/products.php?category=Books" class="text-white text-decoration-none">Books</a></p>
-                    <p><a href="/ecom/products.php" class="text-white text-decoration-none">All Categories</a></p>
+                    <p><a href="/ReMarket/products.php?category=Electronics" class="text-white text-decoration-none">Electronics</a></p>
+                    <p><a href="/ReMarket/products.php?category=Clothing" class="text-white text-decoration-none">Clothing</a></p>
+                    <p><a href="/ReMarket/products.php?category=Books" class="text-white text-decoration-none">Books</a></p>
+                    <p><a href="/ReMarket/products.php" class="text-white text-decoration-none">All Categories</a></p>
                 </div>
 
                 <div class="col-md-3 col-lg-2 col-xl-2 mx-auto mt-3">
                     <h5 class="text-uppercase mb-4 font-weight-bold">Accounts</h5>
-                    <p><a href="/ecom/login.php" class="text-white text-decoration-none">Login</a></p>
-                    <p><a href="/ecom/register.php" class="text-white text-decoration-none">Register</a></p>
-                    <p><a href="/ecom/sell.php" class="text-white text-decoration-none">Sell Item</a></p>
+                    <p><a href="/ReMarket/login.php" class="text-white text-decoration-none">Login</a></p>
+                    <p><a href="/ReMarket/register.php" class="text-white text-decoration-none">Register</a></p>
+                    <p><a href="/ReMarket/sell.php" class="text-white text-decoration-none">Sell Item</a></p>
                 </div>
 
                 <div class="col-md-4 col-lg-3 col-xl-3 mx-auto mt-3">

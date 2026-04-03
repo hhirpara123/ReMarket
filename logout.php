@@ -3,6 +3,6 @@
 session_start();
 session_unset();
 session_destroy();
-header('Location: /ecom/index.php');
+header('Location: /ReMarket/index.php');
 exit;
 ?>

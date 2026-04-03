@@ -62,7 +62,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 }
                 
                 $_SESSION['flash_success'] = "Product listed successfully!";
-                header('Location: /ecom/product.php?id=' . $new_product_id);
+                header('Location: /ReMarket/product.php?id=' . $new_product_id);
                 exit;
             } else {
                 $error = "Failed to list product.";

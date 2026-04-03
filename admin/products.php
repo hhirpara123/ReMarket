@@ -20,7 +20,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['
     } else {
         $_SESSION['flash_error'] = "Unauthorized to delete this product.";
     }
-    header('Location: /ecom/admin/products.php');
+    header('Location: /ReMarket/admin/products.php');
     exit;
 }
 
@@ -39,7 +39,7 @@ require_once __DIR__ . '/header.php';
 
 <div class="d-flex justify-content-between align-items-center mb-4">
     <h3 class="fw-bold m-0"><i class="bi bi-box-seam text-primary me-2"></i>Manage Products</h3>
-    <a href="/ecom/sell.php" class="btn btn-primary rounded-pill"><i class="bi bi-plus-lg me-1"></i> Add Product</a>
+    <a href="/ReMarket/sell.php" class="btn btn-primary rounded-pill"><i class="bi bi-plus-lg me-1"></i> Add Product</a>
 </div>
 
 <div class="card border-0 shadow-sm rounded-4">
@@ -63,14 +63,14 @@ require_once __DIR__ . '/header.php';
                             <td class="ps-4">
                                 <div class="d-flex align-items-center">
                                     <?php if ($p['image_url']): ?>
-                                        <img src="/ecom/uploads/<?php echo htmlspecialchars($p['image_url']); ?>" class="rounded-3 object-fit-cover me-3" style="width: 48px; height: 48px;">
+                                        <img src="/ReMarket/uploads/<?php echo htmlspecialchars($p['image_url']); ?>" class="rounded-3 object-fit-cover me-3" style="width: 48px; height: 48px;">
                                     <?php else: ?>
                                         <div class="bg-light rounded-3 d-flex align-items-center justify-content-center text-muted me-3" style="width: 48px; height: 48px;">
                                             <i class="bi bi-image"></i>
                                         </div>
                                     <?php endif; ?>
                                     <div>
-                                        <a href="/ecom/product.php?id=<?php echo $p['id']; ?>" class="text-dark fw-semibold text-decoration-none d-block text-truncate" style="max-width: 250px;" target="_blank">
+                                        <a href="/ReMarket/product.php?id=<?php echo $p['id']; ?>" class="text-dark fw-semibold text-decoration-none d-block text-truncate" style="max-width: 250px;" target="_blank">
                                             <?php echo htmlspecialchars($p['name']); ?>
                                         </a>
                                         <small class="text-muted">ID: <?php echo $p['id']; ?></small>

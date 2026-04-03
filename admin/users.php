@@ -31,7 +31,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
         }
     }
     
-    header('Location: /ecom/admin/users.php');
+    header('Location: /ReMarket/admin/users.php');
     exit;
 }
 
@@ -86,11 +86,6 @@ require_once __DIR__ . '/header.php';
                             <td><?php echo date('M d, Y', strtotime($u['created_at'])); ?></td>
                             <td class="text-end pe-4">
                                 <?php if ($u['id'] !== $_SESSION['user_id']): ?>
-                                    <form action="" method="POST" class="d-inline" onsubmit="return confirm('Toggle admin privileges for this user?');">
-                                        <input type="hidden" name="action" value="toggle_admin">
-                                        <input type="hidden" name="id" value="<?php echo $u['id']; ?>">
-                                        <button type="submit" class="btn btn-sm btn-outline-warning rounded-circle me-1" title="Toggle Role"><i class="bi bi-arrow-repeat"></i></button>
-                                    </form>
                                     <form action="" method="POST" class="d-inline" onsubmit="return confirm('Are you sure you want to delete this user? ALL THEIR PRODUCTS AND ORDERS WILL BE DELETED.');">
                                         <input type="hidden" name="action" value="delete">
                                         <input type="hidden" name="id" value="<?php echo $u['id']; ?>">

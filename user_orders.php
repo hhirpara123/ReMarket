@@ -45,14 +45,14 @@ require_once __DIR__ . '/includes/header.php';
                         <?php foreach($items as $item): ?>
                         <div class="col-md-6 col-lg-4 d-flex align-items-center">
                             <?php if ($item['image_url']): ?>
-                                <img src="/ecom/uploads/<?php echo htmlspecialchars($item['image_url']); ?>" class="rounded-3 object-fit-cover me-3" style="width: 50px; height: 50px;">
+                                <img src="/ReMarket/uploads/<?php echo htmlspecialchars($item['image_url']); ?>" class="rounded-3 object-fit-cover me-3" style="width: 50px; height: 50px;">
                             <?php else: ?>
                                 <div class="bg-light rounded-3 d-flex align-items-center justify-content-center text-muted me-3" style="width: 50px; height: 50px;">
                                     <i class="bi bi-image"></i>
                                 </div>
                             <?php endif; ?>
                             <div>
-                                <a href="/ecom/product.php?id=<?php echo $item['p_id']; ?>" class="text-dark text-decoration-none fw-semibold d-block text-truncate" style="max-width: 200px;">
+                                <a href="/ReMarket/product.php?id=<?php echo $item['p_id']; ?>" class="text-dark text-decoration-none fw-semibold d-block text-truncate" style="max-width: 200px;">
                                     <?php echo htmlspecialchars($item['name'] ?? 'Product Removed'); ?>
                                 </a>
                                 <div class="text-muted small">Qty: <?php echo $item['quantity']; ?> &times; <?php echo formatPrice($item['price']); ?></div>
@@ -68,7 +68,7 @@ require_once __DIR__ . '/includes/header.php';
                 <i class="bi bi-box fs-1 text-muted d-block mb-3"></i>
                 <h5>No orders found</h5>
                 <p class="text-muted">You haven't placed any orders yet.</p>
-                <a href="/ecom/products.php" class="btn btn-primary rounded-pill">Browse Products</a>
+                <a href="/ReMarket/products.php" class="btn btn-primary rounded-pill">Browse Products</a>
             </div>
         <?php endif; ?>
     </div>
